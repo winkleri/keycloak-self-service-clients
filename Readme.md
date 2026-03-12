@@ -28,7 +28,7 @@ Client options:
 * Specifying URLs for login and logout (front- and backchannel)
 
 All data is stored within Keycloak normal data structure, therefore the plugin and web gui is stateless.
-Whether users are allowed to modify clients is specified via a client attribute (`self-service-clients-user-<user-UUID>: "manager"`).
+Whether users are allowed to modify clients is specified via a client attribute (`"manager" : self-service-clients-user-<user-UUID>: `).
 
 ## Development setup
 
@@ -63,7 +63,8 @@ The plugin versions are compatible with these keycloak versions:
 |SSC Plugin Version| Keycloak Min. Version | Keycloak Max Version |
 |-|-|-|
 |0.1.0|24.0.0|24.0.5|
-|0.2.0|26.3.0|26.4.1|
+|0.2.0|26.3.0|26.4.6|
+|0.3.0|26.5.0|26.5.5|
 
 ### Web frontend
 
