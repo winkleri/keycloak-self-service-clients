@@ -12,7 +12,13 @@ import static de.mixxplorer.keycloak.ssc.Constants.CLIENT_USER_SSC_MANAGER_ATTRI
 public class Util {
     public static Map<String, String> getUserManageClientAttributeMap(UserModel user) {
         final HashMap<String, String> map = new HashMap<>();
-        map.put(CLIENT_USER_SSC_MANAGER_ATTRIBUTE_PREFIX + user.getId(), CLIENT_USER_SSC_MANAGER_ATTRIBUTE_VALUE);
+        // Key-value pair inversion necessary to accommodate newly implemented attribute search in 
+        // https://github.com/keycloak/keycloak/commit/0bfb9079f23b2b0a68aa2b4fde51d56c92035101
+
+        // Since key-value pair needs to match (and not just key) for clients to be shown
+        // inversion is unproblematic. Though a startup option/environment variable needs to be added
+        // See issue linked in SelfServiceResources.java for more information
+        map.put(CLIENT_USER_SSC_MANAGER_ATTRIBUTE_VALUE, CLIENT_USER_SSC_MANAGER_ATTRIBUTE_PREFIX + user.getId());
         return map;
     }
 
