@@ -8,13 +8,15 @@ services:
     command: chown -R 1000:1000 /tmp/change-ownership
 
   keycloak:
-    image: quay.io/keycloak/keycloak:26.4.1
+    image: quay.io/keycloak/keycloak:26.5.5
     container_name: self-service-clients-kc-test
     environment:
       DB_VENDOR: h2
       KC_LOG_LEVEL: "WARN"
       KC_BOOTSTRAP_ADMIN_USERNAME: "admin"
       KC_BOOTSTRAP_ADMIN_PASSWORD: "notSecure"
+      # Allow searching of clients by attributes
+      JAVA_OPTS_APPEND=-Dkeycloak.client.searchableAttributes: "manager"
     volumes:
       - keycloak-db:/opt/keycloak/data/h2
       - ../keycloak/build/libs:/opt/keycloak/providers:ro

@@ -6,9 +6,9 @@
  */
 
 group = "de.mixxplorer.keycloak.ssc"
-version = "0.2.0"
+version = "0.3.0"
 
-val keycloakVersion by extra("26.4.1")
+val keycloakVersion by extra("26.5.5")
 
 plugins {
     // Apply the java-library plugin for API and implementation separation.
