@@ -54,8 +54,8 @@ public class SelfServiceResources {
         this.realm = keycloakSession.getContext().getRealm();
         this.auth = auth;
         // we assume we have a valid authentication we can use to construct these objects
-        this.adminAuth = AdminPermissions.evaluator(keycloakSession, realm, new AdminAuth(realm, auth.getToken(),
-                auth.getUser(), auth.getClient()));
+        this.adminAuth = AdminPermissions.evaluator(keycloakSession, realm, new AdminAuth(realm, auth.token(),
+                auth.user(), auth.client()));
         this.adminEvent = new AdminEventBuilder(realm, this.adminAuth.adminAuth(), session, session.getContext().getConnection());
     }
 
@@ -63,13 +63,13 @@ public class SelfServiceResources {
     @Path("clients")
     @Produces(MediaType.APPLICATION_JSON)
     public Stream<SelfServiceClientRepresentation> getClients() {
-        final Map<String, String> clientAttributes = getUserManageClientAttributeMap(auth.getUser());
+        final Map<String, String> clientAttributes = getUserManageClientAttributeMap(auth.user());
 
         Stream<ClientModel> clientModels = realm.searchClientByAttributes(clientAttributes, null, null);
 
         // we have to filter our results manually, see https://github.com/keycloak/keycloak/issues/25976
         // also even when using the internal SPI, it is not possible to overcome the global attribute filter
-        clientModels = clientModels.filter(model -> hasUserAccessToClient(model, auth.getUser()));
+        clientModels = clientModels.filter(model -> hasUserAccessToClient(model, auth.user()));
 
         Stream<ClientRepresentation> intermediateOutput = ModelToRepresentation.filterValidRepresentations(clientModels,
                 c -> ModelToRepresentation.toRepresentation(c, session)
@@ -93,7 +93,7 @@ public class SelfServiceResources {
         ClientRepresentation rep = clientWritableRep.toClientRepresentation();
 
         // add permission flag for creating user
-        final Map<String, String> authClientAttributes = getUserManageClientAttributeMap(auth.getUser());
+        final Map<String, String> authClientAttributes = getUserManageClientAttributeMap(auth.user());
         final var currentAttributes = rep.getAttributes();
         currentAttributes.putAll(authClientAttributes);
         rep.setAttributes(currentAttributes);
@@ -140,7 +140,7 @@ public class SelfServiceResources {
         }
 
         // check whether the user has access to the client
-        if (!hasUserAccessToClient(clientModel, auth.getUser())) {
+        if (!hasUserAccessToClient(clientModel, auth.user())) {
             throw new ForbiddenException("You do not have access to this client!");
         }
 
