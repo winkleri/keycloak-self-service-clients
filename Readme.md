@@ -46,7 +46,8 @@ This section describes how to set up both components for a production setup.
 
 * Download the [latest artifacts (main)](https://rechenknecht.net/mixxplorer/keycloak/self-service-clients/-/jobs/artifacts/main/download?job=build-keycloak-api) from the Pipeline.
 * Place the `self-service-clients-XXX.jar` to your `providers` directory (`/opt/keycloak/providers` for Docker).
-* Restart Keycloak.
+* If Docker is not used, add `-Dkeycloak.client.searchableAttributes: "self-service-clients-manager"` when launching Keycloak.
+* Restart Keycloak 
 * Create client `self-service-clients` with `manage-self-service-clients` client role for each realm you want the API to work with.
   * Public Client
   * No direct grant
